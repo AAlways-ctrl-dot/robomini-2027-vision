@@ -9,9 +9,9 @@
     已激活            仅垂直于支臂的两条（切向）亮，指向中心的那条灭
 
 用法：
-    python src/light_state.py 图片路径 [--team auto|blue|red] [--save 输出路径]
+    python 灯效识别.py 图片路径 [--team auto|blue|red] [--save 输出路径]
 
-不带 --save 时，结果保存到 output/<原名>_light.png
+不带 --save 时，结果保存到本目录下的「识别结果」文件夹。
 """
 
 import argparse
@@ -21,7 +21,8 @@ import sys
 import cv2
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(HERE, "识别结果")
 
 # HSV 阈值（OpenCV 的 H 范围是 0~179）
 HSV_RANGE = {
@@ -179,8 +180,8 @@ def main():
     vis, results, team = analyze(img, args.team)
 
     out = args.save or os.path.join(
-        ROOT, "output",
-        os.path.splitext(os.path.basename(args.image))[0] + "_light.png")
+        OUT_DIR,
+        os.path.splitext(os.path.basename(args.image))[0] + "_识别结果.png")
     write_image(vis, out)
 
     print("队伍灯色：%s    靶板数：%d" % (team, len(results)))

@@ -1,18 +1,14 @@
+# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-.venv/
-venv/
 
-# 生成的图片 / 视频（体积大，不入库）
-snapshots/
-output/
+# 运行时产物（截图、录像）
+1_相机实时显示/截图与录像/
 *.avi
 *.mp4
 
-# 模型权重
-*.pt
-*.onnx
+# 赛方原始资料（体积大，不入库；文件本身仍保留在磁盘上）
+资料/
 
 # 系统文件
 Thumbs.db

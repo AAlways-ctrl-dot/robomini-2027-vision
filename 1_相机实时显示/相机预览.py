@@ -4,12 +4,12 @@
 调用相机并实时显示相机画面（10 分）
 
 运行：
-    python src/camera_preview.py
+    直接双击本目录下的「双击运行.bat」
 
 按键：
     q / Esc  退出
-    s        保存一张截图到 snapshots/
-    r        开始 / 停止录像到 snapshots/
+    s        保存一张截图到「截图与录像」文件夹
+    r        开始 / 停止录像到「截图与录像」文件夹
 """
 
 import os
@@ -22,8 +22,8 @@ import numpy as np
 CAM_INDEX = 0
 WIDTH, HEIGHT = 1280, 720
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SNAP_DIR = os.path.join(ROOT, "snapshots")
+HERE = os.path.dirname(os.path.abspath(__file__))
+SNAP_DIR = os.path.join(HERE, "截图与录像")
 
 
 def ensure_dir(path):
