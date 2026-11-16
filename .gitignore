@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 生成的图片 / 视频（体积大，不入库）
+snapshots/
+output/
+*.avi
+*.mp4
+
+# 模型权重
+*.pt
+*.onnx
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
