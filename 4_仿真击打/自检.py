@@ -17,7 +17,10 @@ import math
 import os
 import sys
 
-SIM_GEOMETRY = r"C:\Users\Always\Desktop\robomini_sim\ros2_ws\src\robomini_sim\robomini_sim\geometry.py"
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIM_GEOMETRY = os.path.abspath(os.path.join(
+    HERE, "..", "仿真环境", "robomini_sim", "ros2_ws", "src",
+    "robomini_sim", "robomini_sim", "geometry.py"))
 GRAVITY = 9.81
 SPEED = 12.0
 
