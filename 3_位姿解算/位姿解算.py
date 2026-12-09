@@ -163,7 +163,7 @@ def find_pending_plate(img, team="auto"):
 
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     h, w = img.shape[:2]
-    min_area = (min(h, w) * 0.05) ** 2 * np.pi
+    min_area = (min(h, w) * 0.03) ** 2 * np.pi
 
     best = None
     for cnt in contours:
@@ -177,7 +177,7 @@ def find_pending_plate(img, team="auto"):
         if circularity < 0.55:
             continue
         (cx, cy), r = cv2.minEnclosingCircle(cnt)
-        if r < min(h, w) * 0.03:
+        if r < min(h, w) * 0.02:
             continue
         n_bars = count_bars(hsv, cx, cy, r, team)
 
