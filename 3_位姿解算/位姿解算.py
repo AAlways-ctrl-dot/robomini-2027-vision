@@ -188,10 +188,14 @@ def find_pending_plate(img, team="auto"):
         else:
             rect = cv2.minAreaRect(cnt)
             quad = order_quad(cv2.boxPoints(rect))
-        info = {"center": (int(cx), int(cy)), "r": int(r), "n_bars": n_bars}
+        info = {"center": (int(cx), int(cy)), "r": int(r),
+                "n_bars": n_bars, "fallback": False}
         if n_bars >= 3:          # 待激活：4 条全亮
             return quad, info, team
         if best is None:
+            # 画面里没有任何「4 条灯全亮」的靶：退而解算这一块，但必须明确标出来，
+            # 不能悄悄把它当成待激活靶交出去（任务③要解的就是待激活靶）。
+            info["fallback"] = True
             best = (quad, info, team)
     return best
 
@@ -262,7 +266,11 @@ def draw(img, res):
         return vis
 
     quad = res["quad"].astype(np.int32)
-    cv2.polylines(vis, [quad], True, (0, 255, 0), 3)
+    fallback = bool(res["info"].get("fallback"))
+    cv2.polylines(vis, [quad], True, (0, 165, 255) if fallback else (0, 255, 0), 3)
+    if fallback:
+        cv2.putText(vis, "NO PENDING TARGET (FALLBACK)", (30, 660),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 165, 255), 2, cv2.LINE_AA)
 
     # 画靶板坐标系（x 红 / y 绿 / z 蓝），长度 0.08 m
     axis = np.float32([[0.08, 0, 0], [0, 0.08, 0], [0, 0, 0.08], [0, 0, 0]])
@@ -328,6 +336,9 @@ def main():
         print("[结果] 没找到靶板")
     else:
         t = res["tvec"].ravel()
+        if res["info"].get("fallback"):
+            print("[警告] 画面里没有「4 条灯全亮」的待激活靶，")
+            print("       下面是退而求其次的靶板位姿，不代表它是待激活靶")
         print("队伍灯色：%s" % res["team"])
         print("靶板像素中心：(%.0f, %.0f)  亮条 %d 条"
               % (res["info"]["center"][0], res["info"]["center"][1],

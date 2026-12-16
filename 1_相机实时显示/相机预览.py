@@ -9,7 +9,7 @@
 按键：
     q / Esc  退出
     s        保存一张截图到「截图与录像」文件夹
-    r        开始 / 停止录像到「截图与录像」文件夹
+    r        开始 / 停止录像（mp4）到「截图与录像」文件夹
 """
 
 import os
@@ -108,18 +108,24 @@ def main():
             print("[截图] %s %s" % (path, "成功" if ok2 else "失败"))
         if key == ord("r"):
             if not recording:
-                recording = True
-                path = os.path.join(SNAP_DIR, "record.avi")
-                fourcc = cv2.VideoWriter_fourcc(*"XVID")
+                name = "record_%s.mp4" % time.strftime("%Y%m%d_%H%M%S")
+                path = os.path.join(SNAP_DIR, name)
+                fourcc = cv2.VideoWriter_fourcc(*"mp4v")
                 writer = cv2.VideoWriter(path, fourcc, 25.0,
                                          (frame.shape[1], frame.shape[0]))
-                print("[录像] 开始 -> %s" % path)
+                if writer.isOpened():
+                    recording = True
+                    print("[录像] 开始 -> %s" % path)
+                else:
+                    writer = None
+                    print("[录像] 失败：无法创建 mp4 编码器")
             else:
                 recording = False
                 if writer is not None:
                     writer.release()
                     writer = None
-                print("[录像] 停止")
+                print("[录像] 停止 -> %s (%d KB)"
+                      % (path, os.path.getsize(path) // 1024))
 
         if writer is not None and recording:
             writer.write(frame)

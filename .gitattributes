@@ -1,0 +1,18 @@
+# 换行符规范
+# Windows / Ubuntu 双系统来回拷，曾经把 .sh 拷成 CRLF，
+# 导致 Ubuntu 里报 “/usr/bin/env: "bash\r": 没有那个文件或目录”。
+# 这里统一：文本文件入库用 LF，脚本强制 LF，批处理强制 CRLF。
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+
+# 二进制，不要做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.dae binary
+*.obj binary
+*.pdf binary
+*.pptx binary

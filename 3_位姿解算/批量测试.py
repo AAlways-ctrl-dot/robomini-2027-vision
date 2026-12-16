@@ -63,36 +63,39 @@ def main():
                 img = render(gen, K, rvec, tvec_true)
                 res = pose.analyze(img, K, np.zeros((5, 1)))
                 if res is None:
-                    rows.append((z, yaw_deg, pitch_deg, None, None, None))
+                    rows.append((z, yaw_deg, pitch_deg, None, None, None, None))
                     continue
 
                 t = res["tvec"].ravel()
                 pos_err = float(np.linalg.norm(t - tvec_true.ravel()))
-                dist_err = abs(float(np.linalg.norm(t)) - z)
+                # 真值向量因带偏航/俯仰，模长本来就不等于 z，所以要和 ||t_true|| 比
+                dist_err = abs(float(np.linalg.norm(t))
+                               - float(np.linalg.norm(tvec_true.ravel())))
                 yaw_err = abs(res["yaw"] - yaw_deg)
                 pitch_err = abs(res["pitch"] - pitch_deg)
-                rows.append((z, yaw_deg, pitch_deg, pos_err, yaw_err, pitch_err))
+                rows.append((z, yaw_deg, pitch_deg, pos_err, dist_err,
+                             yaw_err, pitch_err))
 
     print("距离   yaw   pitch |  位置误差(m)  距离误差(m)  yaw误差(°) pitch误差(°)")
     print("-" * 78)
     ok = 0
     max_pos = max_dist = max_yaw = max_pitch = 0.0
-    for (z, yd, pd, pe, ye, pie) in rows:
+    for (z, yd, pd, pe, de, ye, pie) in rows:
         if pe is None:
             print("%4.2f  %5.1f  %5.1f |  未检出" % (z, yd, pd))
             continue
         ok += 1
         max_pos = max(max_pos, pe)
-        max_dist = max(max_dist, abs(pe))
+        max_dist = max(max_dist, de)
         max_yaw = max(max_yaw, ye)
         max_pitch = max(max_pitch, pie)
         print("%4.2f  %5.1f  %5.1f |   %7.4f      %7.4f     %7.3f     %7.3f"
-              % (z, yd, pd, pe, pe, ye, pie))
+              % (z, yd, pd, pe, de, ye, pie))
 
     print("-" * 78)
     print("共 %d 组，检出 %d 组" % (len(rows), ok))
-    print("最大位置误差 %.4f m，最大偏航误差 %.3f°，最大俯仰误差 %.3f°"
-          % (max_pos, max_yaw, max_pitch))
+    print("最大位置误差 %.4f m，最大距离误差 %.4f m，最大偏航误差 %.3f°，最大俯仰误差 %.3f°"
+          % (max_pos, max_dist, max_yaw, max_pitch))
     return 0 if ok == len(rows) else 2
 
 
