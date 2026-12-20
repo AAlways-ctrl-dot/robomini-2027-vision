@@ -35,7 +35,7 @@
 pip install -r requirements.txt   # opencv-python>=5.0.0, numpy>=2.0
 ```
 
-- Windows 下任务 01~03 可直接双击对应的 .bat（bat 里写死了 Python 解释器路径，换机器需改成自己的环境）。
+- Windows 下任务 01~03 可直接双击对应的 .bat。
 - 任务 04 在 Ubuntu + ROS 2 Jazzy + Gazebo Harmonic 环境下运行；仿真平台来自 https://github.com/tianze-dev/robomini_sim（独立仓库，不在本仓库内）。
 
 ### 任务01 灯效识别
